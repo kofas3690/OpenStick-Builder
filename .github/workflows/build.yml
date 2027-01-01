@@ -15,6 +15,11 @@ jobs:
       - name: Install dependencies
         run: sudo sh -e scripts/install_deps.sh
 
+      - name: Update the Debian keys
+        run: |
+          wget -nv -O /tmp/keys.deb "https://deb.debian.org/debian/pool/main/d/debian-archive-keyring/debian-archive-keyring_2023.3+deb12u2_all.deb"
+          sudo dpkg -i /tmp/keys.deb
+
       - name: Build hyp and aboot firmware
         run: sudo sh -e scripts/build_hyp_aboot.sh
 
@@ -22,7 +27,7 @@ jobs:
         run: sudo sh -e scripts/extract_fw.sh
 
       - name: Create rootfs
-        run: sudo sh -e scripts/debootstrap.sh
+        run: sudo RELEASE=bookworm sh -e scripts/debootstrap.sh
 
       - name: Build gadget-tool
         run: sudo sh -e scripts/build_gt.sh
