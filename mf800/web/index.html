@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MF800 Control Center</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container-xl py-4">
+  <header class="d-flex flex-wrap align-items-baseline justify-content-between gap-2">
+    <h1>MF800 Control Center</h1>
+    <p id="state" class="state" role="status">Connecting to the router…</p>
+  </header>
+  <p id="problem" class="problem" role="alert" hidden></p>
+
+  <main>
+    <section class="traffic" aria-labelledby="traffic-title">
+      <div class="traffic-head">
+        <h2 id="traffic-title">Traffic, last 3 minutes</h2>
+        <dl class="rates">
+          <div><dt><i class="key down"></i>Download</dt><dd id="down">–</dd></div>
+          <div><dt><i class="key up"></i>Upload</dt><dd id="up">–</dd></div>
+        </dl>
+      </div>
+      <div class="plot"><canvas id="chart" role="img" aria-label="Download and upload speed over the last 3 minutes"></canvas></div>
+      <details>
+        <summary>Show readings as a table</summary>
+        <div class="readings"><table class="table table-sm"><thead><tr><th>Time</th><th>Download</th><th>Upload</th></tr></thead><tbody id="readings"></tbody></table></div>
+      </details>
+    </section>
+
+    <section class="signal" aria-labelledby="signal-title">
+      <h2 id="signal-title">Signal</h2>
+      <p><strong id="signal">–</strong> <span id="signal-word"></span></p>
+      <div class="scale" aria-hidden="true"><i id="marker" hidden></i></div>
+      <div class="ticks" aria-hidden="true"><span>-120</span><span>-100</span><span>-80</span><span>-60 dBm</span></div>
+    </section>
+
+    <div class="row gx-4 gx-md-5">
+      <section class="col-md-6 col-lg-4"><h2>Mobile network</h2><dl class="facts" id="mobile"></dl></section>
+      <section class="col-md-6 col-lg-4"><h2>Data used since restart</h2><dl class="facts" id="usage"></dl></section>
+      <section class="col-md-6 col-lg-4"><h2>Router</h2><dl class="facts" id="router"></dl></section>
+    </div>
+
+    <section>
+      <h2>Connected devices</h2>
+      <div class="table-responsive"><table class="table"><thead><tr><th>IP address</th><th>MAC address</th><th>Access</th></tr></thead><tbody id="devices"></tbody></table></div>
+    </section>
+  </main>
+</div>
+<script src="assets/chart.umd.min.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

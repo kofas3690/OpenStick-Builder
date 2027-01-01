@@ -1,0 +1,12 @@
+[Unit]
+Description=MF800 first boot setup
+After=local-fs.target systemd-random-seed.service
+Before=ssh.service
+ConditionPathExists=!/var/lib/mf800-firstboot-done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/mf800/firstboot.sh
+
+[Install]
+WantedBy=multi-user.target

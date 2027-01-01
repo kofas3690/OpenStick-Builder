@@ -24,6 +24,7 @@ apt install -qqy --no-install-recommends \
     net-tools \
     network-manager \
     openssh-server \
+    python3 \
     qrtr-tools \
     rmtfs \
     sudo \
@@ -34,7 +35,10 @@ apt install -qqy --no-install-recommends \
 apt clean
 rm -rf /var/lib/apt/lists/*
 
-passwd -d root
+passwd -l root
 
 echo user:1::::/home/user:/bin/bash | newusers
 echo 'user ALL=(ALL:ALL) NOPASSWD: ALL' > /etc/sudoers.d/user
+
+# ask for a new password at the first login
+chage -d 0 user

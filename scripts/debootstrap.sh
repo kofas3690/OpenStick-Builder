@@ -44,6 +44,19 @@ cp -a configs/system/* ${CHROOT}/etc/systemd/system
 
 cp -a scripts/msm-firmware-loader.sh ${CHROOT}/usr/sbin
 
+# MF800 dashboard and first boot setup
+mkdir -p ${CHROOT}/usr/lib/mf800 ${CHROOT}/usr/share/mf800 ${CHROOT}/etc/systemd/journald.conf.d
+install -m 0755 mf800/mf800_dashboard.py mf800/firstboot.sh ${CHROOT}/usr/lib/mf800
+cp -r mf800/web ${CHROOT}/usr/share/mf800/
+chmod -R u=rwX,go=rX ${CHROOT}/usr/share/mf800
+
+# keep logs in memory to reduce storage wear
+printf '[Journal]\nStorage=volatile\nRuntimeMaxUse=16M\n' > ${CHROOT}/etc/systemd/journald.conf.d/mf800.conf
+
+# every router makes its own SSH keys and machine ID
+rm -f ${CHROOT}/etc/ssh/ssh_host_*
+: > ${CHROOT}/etc/machine-id
+
 # setup NetworkManager
 cp configs/*.nmconnection ${CHROOT}/etc/NetworkManager/system-connections
 chmod 0600 ${CHROOT}/etc/NetworkManager/system-connections/*
@@ -69,6 +82,8 @@ mkdir -p ${CHROOT}/lib/firmware/msm-firmware-loader
 
 # update fstab
 echo "PARTUUID=80780b1d-0fe1-27d3-23e4-9244e62f8c46\t/boot\text2\tdefaults\t0 2" > ${CHROOT}/etc/fstab
+
+echo "PARTUUID=a7ab80e8-e9d1-e8cd-f157-93f69b1d141e\t/\text4\tnoatime,errors=remount-ro\t0 1" >> ${CHROOT}/etc/fstab
 
 # backup rootfs
 tar cpzf rootfs.tgz --exclude="usr/bin/qemu-aarch64-static" -C rootfs .
